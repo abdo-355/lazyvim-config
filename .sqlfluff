@@ -1,26 +1,22 @@
 [sqlfluff]
 dialect = postgres
-templater = placeholder
-max_line_length = 120
-
-[sqlfluff:templater:placeholder]
-param_style = numeric_dollar
+templater = raw
+max_line_length = 100
+processes = 1
+max_parse_depth = 512
+# scripts/ops/sql/staging-rehearsal-fixtures.sql is one transactional fixture
+# covering the full rehearsal schema and legitimately exceeds sqlfluff's
+# default 20000-byte parser guard; keep such fixtures linted instead of
+# silently skipped.
+large_file_skip_byte_limit = 0
 
 [sqlfluff:indentation]
-tab_space_size = 2
 indent_unit = space
-hanging_indents = false
+tab_space_size = 2
+indented_joins = false
 
-[sqlfluff:layout:type:comma]
-line_position = trailing
+[sqlfluff:layout:type:start_square_bracket]
 spacing_before = touch
-
-[sqlfluff:rules:layout.select_targets]
-wildcard_policy = single
-
-[sqlfluff:rules:layout.long_lines]
-ignore_comment_lines = true
-ignore_comment_clauses = true
 
 [sqlfluff:rules:capitalisation.keywords]
 capitalisation_policy = upper
@@ -28,8 +24,12 @@ capitalisation_policy = upper
 [sqlfluff:rules:capitalisation.identifiers]
 extended_capitalisation_policy = lower
 
-[sqlfluff:rules:ambiguous.column_count]
-ignore = true
+[sqlfluff:rules:capitalisation.literals]
+capitalisation_policy = upper
 
-[sqlfluff:rules:structure.column_order]
-ignore = true
+[sqlfluff:rules:capitalisation.types]
+extended_capitalisation_policy = lower
+
+[sqlfluff:rules:layout.long_lines]
+ignore_comment_lines = true
+ignore_comment_clauses = true
